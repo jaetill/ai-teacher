@@ -23,7 +23,9 @@ export async function GET(): Promise<Response> {
     await db.execute(sql`select 1`);
     dbOk = true;
   } catch (err) {
-    console.error("[health] db check failed:", err instanceof Error ? err.message : err);
+    // Drizzle's own message only repeats the query; the reason is in `cause`.
+    const reason = err instanceof Error && err.cause instanceof Error ? err.cause : err;
+    console.error("[health] db check failed:", reason instanceof Error ? reason.message : reason);
   }
   const body = {
     ok: dbOk,
