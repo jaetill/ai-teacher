@@ -25,6 +25,7 @@ import {
   type PlacedLesson,
 } from "@/lib/schedule";
 import { useCopilot } from "@/components/CopilotProvider";
+import { webUrl } from "@/lib/safe-url";
 
 // One colour per section (Atlas-style), so two sections of the same grade are
 // still tellable apart. Sized for the 6-section worst case Jason named.
@@ -861,7 +862,7 @@ export default function CalendarPage() {
                                           m.driveWebUrl ? (
                                             <a
                                               key={i}
-                                              href={m.driveWebUrl}
+                                              href={webUrl(m.driveWebUrl)}
                                               target="_blank"
                                               rel="noreferrer"
                                               className="block text-[10px] text-blue-600 dark:text-blue-400 hover:underline truncate"

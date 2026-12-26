@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useDraggable } from "@dnd-kit/core";
 import type { PoolMaterial } from "@/types/curriculum-editor";
+import { webUrl } from "@/lib/safe-url";
 
 const TYPE_COLORS: Record<string, string> = {
   reading: "bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300",
@@ -54,7 +55,7 @@ function DraggableMaterial({ material, onDetach }: { material: PoolMaterial; onD
         <div className="text-[13px] text-zinc-800 dark:text-zinc-100 leading-snug">
           {material.driveWebUrl ? (
             <a
-              href={material.driveWebUrl}
+              href={webUrl(material.driveWebUrl)}
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-blue-600 dark:hover:text-blue-400 hover:underline"

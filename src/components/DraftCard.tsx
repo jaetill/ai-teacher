@@ -9,6 +9,7 @@
 import { useState } from "react";
 import type { ParsedDraft } from "@/lib/draft-protocol";
 import { parseSlideOutline, parseTsv } from "@/lib/draft-formats";
+import { webUrl } from "@/lib/safe-url";
 
 // What the buttons promise. The label has to name the real artifact — "Accept
 // & Create in Drive" on something that becomes a spreadsheet tells her nothing
@@ -191,7 +192,7 @@ export default function DraftCard({
             </span>
             {result.driveWebUrl && (
               <a
-                href={result.driveWebUrl}
+                href={webUrl(result.driveWebUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-xs underline text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100"

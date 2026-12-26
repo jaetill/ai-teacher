@@ -8,6 +8,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
+import { webUrl } from "@/lib/safe-url";
 
 type MaterialLink = {
   title: string;
@@ -152,7 +153,7 @@ export default function SubPlanPage() {
                     </span>
                     {m.driveWebUrl ? (
                       <a
-                        href={m.driveWebUrl}
+                        href={webUrl(m.driveWebUrl)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-blue-600 dark:text-blue-400 hover:underline"

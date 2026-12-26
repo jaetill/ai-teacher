@@ -20,6 +20,7 @@ import {
   type PlacedLesson,
 } from "@/lib/schedule";
 import { useCopilot } from "@/components/CopilotProvider";
+import { webUrl } from "@/lib/safe-url";
 
 const QUARTER_BADGES: Record<string, string> = {
   Summer: "bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300",
@@ -470,7 +471,7 @@ export default function CalendarPage() {
                               m.driveWebUrl ? (
                                 <a
                                   key={i}
-                                  href={m.driveWebUrl}
+                                  href={webUrl(m.driveWebUrl)}
                                   target="_blank"
                                   rel="noreferrer"
                                   className="block text-[10px] text-blue-600 dark:text-blue-400 hover:underline truncate"

@@ -23,6 +23,7 @@ import { db as database } from "@/db";
 import { courses, materialAttachments, materials, units } from "@/db/schema";
 import {
   applyLevelMap,
+  CANONICAL_QUARTERS,
   validateLevelMap,
   type CanonicalQuarter,
   type LevelMap,
@@ -129,6 +130,14 @@ export function validateImportPlan(plan: unknown): PlanError[] {
     }
     if (t.subject != null && (typeof t.subject !== "string" || t.subject.length > 50)) {
       errors.push({ field: "target.subject", message: "subject must be a short string." });
+    }
+    for (const key of ["defaultQuarter", "overrideQuarter"] as const) {
+      if (t[key] != null && !(CANONICAL_QUARTERS as readonly unknown[]).includes(t[key])) {
+        errors.push({
+          field: `target.${key}`,
+          message: `${key} must be one of: ${CANONICAL_QUARTERS.join(", ")}.`,
+        });
+      }
     }
   }
 
