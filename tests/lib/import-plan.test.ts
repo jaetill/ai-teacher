@@ -132,6 +132,16 @@ describe("validateImportPlan", () => {
     expect(errors[0].message).toMatch(/cannot contain/);
   });
 
+  it("accepts only real quarters (#690)", () => {
+    for (const key of ["defaultQuarter", "overrideQuarter"]) {
+      const target = (quarter: unknown) => ({ ...VALID, target: { ...VALID.target, [key]: quarter } });
+      for (const ok of ["Q1", "Summer", "YearPlan", null, undefined])
+        expect(validateImportPlan(target(ok))).toEqual([]);
+      for (const bad of ["Q5", "q1", "", 1, ["Q1"]])
+        expect(validateImportPlan(target(bad)).map((e) => e.field)).toEqual([`target.${key}`]);
+    }
+  });
+
   it("rejects an out-of-range grade and a non-UUID school year", () => {
     expect(
       validateImportPlan({ ...VALID, target: { grade: 0 } }).some(

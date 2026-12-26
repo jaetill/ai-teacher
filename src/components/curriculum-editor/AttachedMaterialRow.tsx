@@ -2,6 +2,7 @@
 
 import { useDraggable } from "@dnd-kit/core";
 import type { EditorMaterialLink } from "@/types/curriculum-editor";
+import { webUrl } from "@/lib/safe-url";
 
 const ROLE_OPTIONS = [
   { value: "primary", label: "Primary" },
@@ -124,7 +125,7 @@ export default function AttachedMaterialRow({
       <span className="flex-1 min-w-0 truncate text-zinc-700 dark:text-zinc-300">
         {material.driveWebUrl ? (
           <a
-            href={material.driveWebUrl}
+            href={webUrl(material.driveWebUrl)}
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-blue-600 dark:hover:text-blue-400 hover:underline"

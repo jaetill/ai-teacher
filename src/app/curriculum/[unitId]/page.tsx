@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useCopilot } from "@/components/CopilotProvider";
 import { groupLessonsByWeek } from "@/lib/group-lessons";
 import ItemWriter from "@/components/ItemWriter";
+import { webUrl } from "@/lib/safe-url";
 
 function LessonCard({ lesson }: { lesson: Lesson }) {
   const { unitId } = useParams<{ unitId: string }>();
@@ -128,7 +129,7 @@ function LessonCard({ lesson }: { lesson: Lesson }) {
                   <div key={i} className="flex items-center gap-2 text-xs">
                     {m.driveWebUrl ? (
                       <a
-                        href={m.driveWebUrl}
+                        href={webUrl(m.driveWebUrl)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-blue-600 dark:text-blue-400 hover:underline truncate"
@@ -701,7 +702,7 @@ export default function UnitDetailPage() {
                 <div key={i} className="flex items-center gap-2 text-sm">
                   {m.driveWebUrl ? (
                     <a
-                      href={m.driveWebUrl}
+                      href={webUrl(m.driveWebUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-blue-600 dark:text-blue-400 hover:underline truncate"

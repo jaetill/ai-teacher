@@ -10,6 +10,7 @@ import {
   GRADES,
 } from "@/lib/upload-utils";
 import { announceMaterialsImported } from "@/lib/materials-events";
+import { webUrl } from "@/lib/safe-url";
 
 // ── Types ───
 
@@ -646,7 +647,7 @@ export default function ImportFromComputer() {
                       <td className="px-3 py-2 text-zinc-700 dark:text-zinc-300 truncate max-w-xs">
                         {f.driveWebUrl ? (
                           <a
-                            href={f.driveWebUrl}
+                            href={webUrl(f.driveWebUrl)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="underline hover:text-zinc-900 dark:hover:text-zinc-100"

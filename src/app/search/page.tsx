@@ -5,6 +5,7 @@
 
 import { useState, useRef } from "react";
 import Link from "next/link";
+import { webUrl } from "@/lib/safe-url";
 
 type UnitHit = { id: string; title: string; quarter: string | null; grade: number | null };
 type LessonHit = {
@@ -159,7 +160,7 @@ export default function SearchPage() {
                       )}
                       {m.driveWebUrl && (
                         <a
-                          href={m.driveWebUrl}
+                          href={webUrl(m.driveWebUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-xs text-blue-600 dark:text-blue-400 hover:underline shrink-0"
