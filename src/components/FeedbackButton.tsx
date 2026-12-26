@@ -63,7 +63,6 @@ export default function FeedbackButton() {
       description: fd.get("description"),
       page_url: typeof window !== "undefined" ? window.location.href : "",
       user_agent: typeof navigator !== "undefined" ? navigator.userAgent : "",
-      email: fd.get("email") || undefined,
       website: fd.get("website") || undefined,
     };
 
@@ -186,16 +185,6 @@ export default function FeedbackButton() {
               />
             </label>
 
-            <label style={{ display: "flex", flexDirection: "column", gap: ".25rem", fontSize: ".875rem" }}>
-              Email (optional, for follow-up)
-              <input
-                type="email"
-                name="email"
-                placeholder="optional"
-                style={{ padding: ".5rem", border: "1px solid #cbd5e1", borderRadius: 4, color: "#1e293b", background: "white" }}
-              />
-            </label>
-
             <input
               type="text"
               name="website"
@@ -240,7 +229,7 @@ export default function FeedbackButton() {
               <p style={{ margin: 0, fontSize: ".75rem", color: "#64748b", minHeight: "1.25em" }}>{status}</p>
             )}
             <small style={{ color: "#94a3b8" }}>
-              We collect only what you type. Email is optional and will not be stored.
+              This is posted publicly on GitHub, with this page&apos;s address and your browser version.
             </small>
           </form>
         </div>
