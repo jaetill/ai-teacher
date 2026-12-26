@@ -12,11 +12,10 @@ async function openDialog() {
 }
 
 describe("FeedbackButton privacy disclosure", () => {
-  it("disclosure copy does not claim email is stored", async () => {
+  it("says the message is public and doesn't ask for an email", async () => {
     await openDialog();
-    const disclosure = screen.getByText(/we collect only what you type/i);
-    expect(disclosure.textContent).not.toMatch(/stored privately/i);
-    expect(disclosure.textContent).not.toMatch(/stored for/i);
+    expect(screen.getByText(/posted publicly on GitHub/)).toBeInTheDocument();
+    expect(screen.queryByLabelText(/email/i)).not.toBeInTheDocument();
   });
 });
 
